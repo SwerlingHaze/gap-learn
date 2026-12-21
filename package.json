@@ -49,6 +49,7 @@
     "directories": {
       "output": "dist"
     },
+    "publish": null,
     "files": [
       "src/**/*",
       "renderer/**/*",

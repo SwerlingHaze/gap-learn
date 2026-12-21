@@ -52,6 +52,7 @@ async function refresh() {
     try { AI_PRESETS = await window.gl.aiPresets(); } catch { /* ignore */ }
   }
   S = await window.gl.getState();
+  if ($('#appVer') && S.version) $('#appVer').textContent = 'v' + S.version;
   applyTheme(S.settings.theme);
   if (window.setLiquidFx) window.setLiquidFx(S.settings.glassFx !== false);
   renderStatus();
@@ -1156,6 +1157,8 @@ function renderSettings() {
       <div class="set"><div class="lbl"><b>快捷键</b>
         <div class="kbd-list"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> 立即来一张　<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd> 把剪贴板内容做成卡片<br>
         弹窗内：<kbd>空格</kbd> 显示答案　<kbd>1</kbd>–<kbd>4</kbd> 评分　<kbd>S</kbd> 朗读英文　<kbd>Z</kbd> 撤销误评　<kbd>Esc</kbd> 关闭</div></div></div>
+      <div class="set"><div class="lbl"><b>版本与开源仓库</b><small>缝隙学习 v${esc(S.version || '1.8.0')} · MIT License</small></div>
+        <a class="btn sm" href="https://github.com/SwerlingHaze/gap-learn" target="_blank" rel="noopener noreferrer" style="text-decoration:none">GitHub 仓库 ↗</a></div>
     </div>`;
 
   const save = async (patch) => { await window.gl.updateSettings(patch); toast('已保存'); };

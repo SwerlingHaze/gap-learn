@@ -566,6 +566,7 @@ function fullState() {
   const ctxNow = watcher ? watcher.context() : { proc: 'unknown' };
   const pNow = rec.predict(rec.build(d.events), rec.contextOf({ trigger: 'idle', proc: ctxNow.proc }), false).p;
   return {
+    version: app.getVersion(),
     decks: d.decks, cards, settings: d.settings, today: store.today(), last14, last112, streak,
     summary: srs.summarize(store.activeCards(), now), insights: rec.insights(d.events), decisions,
     runtime: { ...runtime, now, lastPopupAt, current: !!current }, nowProc: ctxNow.proc, pNow,
