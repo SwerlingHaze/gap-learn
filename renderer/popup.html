@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: file:">
+<title>缝隙学习</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="timer"><i id="timerBar"></i></div>
+    <header>
+      <span class="dot" id="dot"></span>
+      <span class="deck" id="deck"></span>
+      <span class="reason" id="reason"></span>
+      <span class="spacer"></span>
+      <button class="ghost" id="snooze" title="20 分钟内不再出现">稍后</button>
+      <button class="ghost x" id="dismiss" title="现在不是好时机（它会记住）">✕</button>
+    </header>
+
+    <section id="viewQ">
+      <div class="q-top">
+        <div class="badge" id="badge"></div>
+        <button class="speak-btn" id="speak" hidden title="朗读发音 (S)">🔊 发音</button>
+      </div>
+      <div class="front" id="front"></div>
+      <button class="primary" id="reveal">显示答案 <kbd>空格</kbd></button>
+    </section>
+
+    <section id="viewA" hidden>
+      <div class="a-head">
+        <div class="front small" id="front2"></div>
+        <button class="speak-btn mini" id="speak2" hidden title="朗读发音 (S)">🔊</button>
+      </div>
+      <div class="back" id="back"></div>
+      <img id="backImg" class="back-img" hidden alt="配图">
+      <div class="rates">
+        <button class="rate r1" data-r="1"><b>忘了</b><span id="p1"></span></button>
+        <button class="rate r2" data-r="2"><b>模糊</b><span id="p2"></span></button>
+        <button class="rate r3" data-r="3"><b>记得</b><span id="p3"></span></button>
+        <button class="rate r4" data-r="4"><b>简单</b><span id="p4"></span></button>
+      </div>
+    </section>
+
+    <section id="viewDone" hidden>
+      <div class="done">
+        <div class="check">✓</div>
+        <div>
+          <div class="done-title" id="doneTitle">记住了</div>
+          <div class="done-sub" id="doneSub"></div>
+        </div>
+        <span class="spacer"></span>
+        <div class="done-actions">
+          <button class="ghost undo-btn" id="undo" title="撤回刚刚的评分 (Z)">撤销</button>
+          <button class="primary small" id="more">再来一张</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewEmpty" hidden>
+      <div class="done">
+        <div class="check party">✦</div>
+        <div>
+          <div class="done-title">现在没有需要复习的卡片</div>
+          <div class="done-sub" id="emptySub">去主界面添加一些新内容吧</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

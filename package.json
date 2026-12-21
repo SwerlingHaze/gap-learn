@@ -1,0 +1,84 @@
+{
+  "name": "gap-learn",
+  "productName": "缝隙学习",
+  "version": "1.8.0",
+  "description": "一款基于 FSRS 遗忘曲线与贝叶斯接受度模型的 Windows 碎片时间桌面闪卡应用，只在你愿意学习的时候悄悄出现。",
+  "main": "src/main.js",
+  "author": "GapLearn Contributors",
+  "license": "MIT",
+  "keywords": [
+    "electron",
+    "flashcards",
+    "spaced-repetition",
+    "fsrs",
+    "thompson-sampling",
+    "productivity",
+    "liquid-glass",
+    "cet4",
+    "study-app",
+    "windows"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SwerlingHaze/gap-learn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SwerlingHaze/gap-learn/issues"
+  },
+  "homepage": "https://github.com/SwerlingHaze/gap-learn#readme",
+  "scripts": {
+    "start": "electron .",
+    "lint": "node scripts/check-syntax.js",
+    "test": "node --test test/",
+    "check": "npm run lint && npm test",
+    "shots": "electron . --screenshot",
+    "dist": "electron-builder --win portable nsis --x64",
+    "dist:portable": "electron-builder --win portable --x64",
+    "dist:setup": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.gaplearn.app",
+    "productName": "缝隙学习",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "src/fg-monitor.ps1",
+      "src/ocr.ps1",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "GapLearn-${version}-${arch}-portable.${ext}"
+    },
+    "nsis": {
+      "artifactName": "GapLearn-${version}-${arch}-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "缝隙学习"
+    }
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "pdf-parse": "^2.4.5"
+  }
+}

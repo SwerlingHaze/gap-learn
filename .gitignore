@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Build outputs
+dist/
+out/
+release/
+
+# Local runtime data & secrets (never commit user cards or API keys)
+*.log
+*.bak
+*.tmp
+.env
+.env.*
+gaplearn-data.json
+userData/
+
+# Dev scratch / screenshots cache
+/screenshots/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

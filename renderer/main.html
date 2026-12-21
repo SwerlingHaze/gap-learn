@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: file:">
+<title>缝隙学习</title>
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<canvas id="liquidBg" class="liquid-bg" aria-hidden="true"></canvas>
+<div class="titlebar"><span>缝隙学习</span></div>
+<aside class="side">
+  <div class="brand">
+    <img src="../assets/icon.png" alt="">
+    <div class="brand-txt"><b>缝隙学习</b><small>在碎片时间里记住一切</small></div>
+    <button class="theme-btn" id="btnTheme" title="切换浅色 / 深色主题" aria-label="切换主题">☾</button>
+  </div>
+  <nav>
+    <a data-tab="today" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      <span>今日</span>
+    </a>
+    <a data-tab="cards">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+      <span>卡片库</span>
+    </a>
+    <a data-tab="insights">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>时机洞察</span>
+    </a>
+    <a data-tab="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>设置</span>
+    </a>
+  </nav>
+  <div class="side-foot">
+    <div class="status" id="status"></div>
+    <button class="btn primary block" id="btnNow">现在来一张 <kbd>Ctrl+Alt+L</kbd></button>
+    <button class="btn block" id="btnQuick" title="复制一段文字后按 Ctrl+Alt+Q，可以直接把它做成卡片">快速添加 <kbd>Ctrl+Alt+Q</kbd></button>
+  </div>
+</aside>
+
+<main>
+  <section id="tab-today" class="tab on"></section>
+  <section id="tab-cards" class="tab"></section>
+  <section id="tab-insights" class="tab"></section>
+  <section id="tab-settings" class="tab"></section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" id="modalBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="liquid.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
