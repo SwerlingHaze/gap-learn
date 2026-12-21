@@ -274,8 +274,8 @@ test('离线智能切分器：Markdown / 问答 / 单词表 / DOCX / 图片 OCR'
     if (fs.existsSync(tmpDocx)) fs.unlinkSync(tmpDocx);
   }
 
-  // 真实图片 Windows OCR 端到端测试（仅 Windows 运行）
-  if (process.platform === 'win32') {
+  // 真实图片 Windows OCR 端到端测试（仅本机 Windows 运行，云端 CI 无 OCR 语言包）
+  if (process.platform === 'win32' && !process.env.CI) {
     const sampleImg = [
       path.join(__dirname, '..', 'docs', 'screenshots', 'popup-back.png'),
       path.join(__dirname, '..', 'screenshots', 'popup-back.png'),

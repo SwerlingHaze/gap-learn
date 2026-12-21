@@ -4,7 +4,6 @@ const path = require('path');
 const os = require('os');
 const { execFile } = require('child_process');
 const AdmZip = require('adm-zip');
-const { PDFParse } = require('pdf-parse');
 const ai = require('./ai');
 
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.bmp', '.gif']);
@@ -48,6 +47,7 @@ function ocrImageFile(imagePath) {
 
 /** 解析 PDF 提取纯文本 */
 async function extractPdf(filePath) {
+  const { PDFParse } = require('pdf-parse');
   const buf = fs.readFileSync(filePath);
   const parser = new PDFParse({ data: buf });
   try {
