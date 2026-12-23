@@ -499,6 +499,9 @@ function renderBayes(msg){
     box.prepend(div);
   }
 }
+const simProc = document.getElementById('simProc');
+const simTrig = document.getElementById('simTrig');
+const simSens = document.getElementById('simSens');
 document.getElementById('fbYes').onclick = ()=>{ const proc=simProc.value, trig=simTrig.value; bEvents.push({proc,trig,pos:1,neg:0}); renderBayes(`✓ 在 ${proc}（${trig}）下答了卡片 → 接受度提升`); };
 document.getElementById('fbNo').onclick = ()=>{ const proc=simProc.value, trig=simTrig.value; bEvents.push({proc,trig,pos:0,neg:1}); renderBayes(`✕ 在 ${proc}（${trig}）下关掉弹窗 → 降低该情境打扰`); };
 document.getElementById('fbAuto').onclick = ()=>{
