@@ -166,6 +166,8 @@ gap-learn/
 
 ---
 
-## 开源协议
+## 开源协议与结题文档
 
-本项目基于 [MIT License](LICENSE) 开源，欢迎 Star、Fork 与提交 Pull Request！
+- **项目结题报告（公开脱敏版）**：[docs/缝隙学习_项目结题报告.docx](docs/缝隙学习_项目结题报告.docx)
+- **离线交互式成果展示网页**：[docs/interactive-demo.html](docs/interactive-demo.html)（下载后双击可在浏览器交互体验 FSRS 遗忘曲线与贝叶斯时机采样）
+- 本项目基于 [MIT License](LICENSE) 开源，欢迎 Star、Fork 与提交 Pull Request！

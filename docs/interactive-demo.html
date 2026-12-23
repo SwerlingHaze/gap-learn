@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>缝隙学习（GapLearn）· 交互式项目成果展示</title>
+<style>
+:root {
+  --bg: #eef1fa;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-alt: rgba(244, 246, 255, 0.76);
+  --line: rgba(255, 255, 255, 0.85);
+  --hair: rgba(99, 112, 168, 0.16);
+  --rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(99, 102, 241, 0.08);
+  --text: #181c30;
+  --sub: #545d78;
+  --mute: #8890aa;
+  --acc: #5046e5;
+  --acc2: #0ea5e9;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --shadow: 0 12px 36px rgba(34, 42, 92, 0.09);
+}
+[data-theme="dark"] {
+  --bg: #080b15;
+  --panel: rgba(20, 25, 44, 0.66);
+  --panel-alt: rgba(29, 36, 62, 0.66);
+  --line: rgba(255, 255, 255, 0.14);
+  --hair: rgba(148, 163, 220, 0.16);
+  --rim: inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 -1px 1px rgba(0, 0, 0, 0.35);
+  --text: #eef1fa;
+  --sub: #a6b0ca;
+  --mute: #727d9b;
+  --acc: #818cf8;
+  --acc2: #38bdf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  overflow-x: hidden; transition: background .25s ease, color .25s ease;
+}
+#liquidBg { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
+.wrap { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 26px 24px 64px; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 18px; border-radius: 16px; margin-bottom: 22px;
+  background: var(--panel); backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--line); box-shadow: var(--shadow), var(--rim);
+}
+.brand { display: flex; align-items: center; gap: 11px; }
+.logo {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, .35);
+}
+.brand b { font-size: 16px; display: block; }
+.brand small { color: var(--mute); font-size: 11.5px; }
+.top-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.btn {
+  border: 1px solid var(--hair); background: var(--panel-alt); color: var(--text);
+  padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  transition: transform .12s, border-color .15s, filter .15s;
+}
+.btn:hover { border-color: var(--acc); transform: translateY(-1px); }
+.btn:active { transform: scale(.97); }
+.btn.primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #0ea5e9 140%);
+  color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(79, 70, 229, .35);
+}
+
+.hero {
+  background: linear-gradient(125deg, #4338ca 0%, #6366f1 46%, #0284c7 100%);
+  color: #fff; border-radius: 22px; padding: 34px 36px; margin-bottom: 22px;
+  position: relative; overflow: hidden; box-shadow: 0 18px 46px rgba(67, 56, 202, .32);
+}
+.hero h1 { font-size: 28px; letter-spacing: -.4px; margin-bottom: 8px; }
+.hero p { opacity: .92; font-size: 14.5px; max-width: 780px; }
+.hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.pill {
+  font-size: 12px; padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .17); border: 1px solid rgba(255, 255, 255, .24);
+  backdrop-filter: blur(8px);
+}
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+.panel {
+  background: var(--panel); backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--line); outline: 1px solid var(--hair); outline-offset: -1px;
+  border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow), var(--rim);
+}
+.kpi b { display: block; font-size: 26px; font-weight: 750; color: var(--acc); }
+.kpi span { font-size: 12.5px; color: var(--sub); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+h2 { font-size: 17px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.sub-lead { font-size: 12.5px; color: var(--sub); margin-bottom: 14px; }
+
+/* Flashcard Interactive Demo */
+.demo-card {
+  background: var(--panel-alt); border: 1px solid var(--hair); border-radius: 15px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.deck-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.dtab {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--hair);
+  background: transparent; color: var(--sub); cursor: pointer;
+}
+.dtab.on { background: var(--acc); color: #fff; border-color: transparent; }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: var(--sub); }
+.card-front { font-size: 18px; font-weight: 700; margin-bottom: 10px; line-height: 1.45; white-space: pre-wrap; }
+.card-back {
+  font-size: 13px; padding: 11px 13px; border-radius: 11px; background: var(--panel);
+  border: 1px solid var(--hair); white-space: pre-wrap; margin-bottom: 12px; line-height: 1.6;
+}
+.rates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.rate {
+  border: 1px solid var(--hair); background: var(--panel); color: var(--text);
+  border-radius: 11px; padding: 8px 4px; cursor: pointer; text-align: center; transition: all .14s;
+}
+.rate b { display: block; font-size: 13px; }
+.rate small { font-size: 11px; color: var(--mute); }
+.rate:hover { border-color: var(--acc); transform: translateY(-1px); }
+
+.svg-box { width: 100%; height: 220px; border-radius: 12px; background: var(--panel-alt); border: 1px solid var(--hair); overflow: hidden; }
+.stat-strip { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--sub); margin-top: 10px; }
+.stat-strip b { color: var(--text); }
+
+/* Bayesian Lab */
+.ctrl-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; font-size: 13px; }
+select, input[type=range] {
+  border: 1px solid var(--hair); background: var(--panel-alt); color: var(--text);
+  padding: 5px 10px; border-radius: 8px; font: inherit;
+}
+.prob-bar { height: 14px; border-radius: 8px; background: var(--panel-alt); border: 1px solid var(--hair); position: relative; overflow: hidden; margin: 10px 0 8px; }
+.prob-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #0ea5e9); transition: width .35s ease; }
+.prob-th { position: absolute; top: 0; bottom: 0; width: 2.5px; background: var(--warn); }
+.log-box {
+  max-height: 130px; overflow: auto; font-size: 12px; color: var(--sub);
+  background: var(--panel-alt); border: 1px solid var(--hair); border-radius: 10px; padding: 8px 10px; margin-top: 10px;
+}
+.log-box div { padding: 3px 0; border-bottom: 1px dashed var(--hair); }
+
+/* Feature Grid */
+.fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fcard { background: var(--panel-alt); border: 1px solid var(--hair); border-radius: 14px; padding: 14px 16px; }
+.fcard b { display: block; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+.fcard p { font-size: 12.5px; color: var(--sub); }
+
+footer { text-align: center; margin-top: 26px; font-size: 12px; color: var(--mute); }
+footer a { color: var(--acc); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .kpis, .grid2, .fgrid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<canvas id="liquidBg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">缝</div>
+      <div><b>缝隙学习 · GapLearn v1.8.0</b><small>北京邮电大学《互联网技术创新方法导论（双创）》交互式结题成果展示</small></div>
+    </div>
+    <div class="top-acts">
+      <button class="btn" id="toggleTheme">☀ 切换浅色/深色</button>
+      <a class="btn" href="https://github.com/SwerlingHaze/gap-learn" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+      <a class="btn primary" href="https://github.com/SwerlingHaze/gap-learn/releases/tag/v1.8.0" target="_blank" rel="noopener">下载 Windows 安装包 ↗</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>只在你愿意学习的碎片时间，悄然滑出一张 10 秒卡片</h1>
+    <p>融合 <b>FSRS 幂函数遗忘曲线</b> 与 <b>贝叶斯 Beta–Thompson 采样接受度模型</b> 的 Windows 本地优先桌面闪卡应用。无复习债积压、不粗暴打断专注心流、休眠自动冻结后台计时，并支持多模态 AI 与 WinRT 离线 OCR 双通道制卡。</p>
+    <div class="hero-badges">
+      <span class="pill">FSRS 记忆调度</span>
+      <span class="pill">Beta–Thompson 时机学习</span>
+      <span class="pill">液态粒子玻璃（后台 0% CPU）</span>
+      <span class="pill">Ollama / DeepSeek / WinRT OCR</span>
+      <span class="pill">GitHub Actions 双平台 CI & 自动发布</span>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="panel kpi"><b>4,704 张</b><span>公开内置学科卡片（含 4,544 词 CET-4 分级词库）</span></div>
+    <div class="panel kpi"><b>17 / 17</b><span>自动化单元测试通过（Windows + Ubuntu CI 绿灯）</span></div>
+    <div class="panel kpi"><b>0% CPU</b><span>窗口隐藏至托盘后自动停帧 + 休眠冻结全部后台计时</span></div>
+    <div class="panel kpi"><b>100% 本地</b><span>零账号零遥测 · 前台监测不读窗口标题不截屏</span></div>
+  </section>
+
+  <div class="grid2">
+    <!-- Lab 1: FSRS Interactive Flashcard & Curve -->
+    <section class="panel">
+      <h2>🧠 交互实验 1：FSRS 遗忘曲线与 10 秒弹卡体验</h2>
+      <p class="sub-lead">切换内置学科卡片、点击“显示答案”并评分，右侧实时按 <code>src/srs.js</code> 真实公式推演记忆稳定度 S 与遗忘曲线。</p>
+      <div class="deck-tabs" id="deckTabs"></div>
+      <div class="demo-card">
+        <div class="card-head">
+          <span id="cDeck">英语四级 · 核心词</span>
+          <div>
+            <button class="btn" id="btnSpeak" style="padding:3px 9px;font-size:11.5px">🔊 离线朗读</button>
+            <button class="btn" id="btnUndo" style="padding:3px 9px;font-size:11.5px" disabled>↺ 撤销 (Z)</button>
+          </div>
+        </div>
+        <div class="card-front" id="cFront"></div>
+        <div class="card-back" id="cBack" style="display:none"></div>
+        <button class="btn primary" id="btnReveal" style="width:100%;justify-content:center">显示答案（体验 10 秒回忆）</button>
+        <div class="rates" id="rateRow" style="display:none">
+          <button class="rate" data-r="1"><b>忘了</b><small id="p1"></small></button>
+          <button class="rate" data-r="2"><b>模糊</b><small id="p2"></small></button>
+          <button class="rate" data-r="3"><b>记得</b><small id="p3"></small></button>
+          <button class="rate" data-r="4"><b>简单</b><small id="p4"></small></button>
+        </div>
+      </div>
+      <div class="svg-box"><svg id="fsrsSvg" viewBox="0 0 480 210" width="100%" height="100%"></svg></div>
+      <div class="stat-strip">
+        <span>当前稳定度 S：<b id="stS">新卡</b></span>
+        <span>难度 D：<b id="stD">5.0</b></span>
+        <span>已复习：<b id="stReps">0</b> 次</span>
+        <span>下次复习：<b id="stNext">待首次评分</b></span>
+      </div>
+    </section>
+
+    <!-- Lab 2: Bayesian Thompson Sampling Lab -->
+    <section class="panel">
+      <h2>📊 交互实验 2：贝叶斯 Beta–Thompson 接受度学习</h2>
+      <p class="sub-lead">模拟你在不同前台应用与触发方式下“答了 / 关掉”的反馈，观察系统如何在线收敛学会“何时该安静”。</p>
+      <div class="ctrl-row">
+        <label>前台应用：
+          <select id="simProc">
+            <option value="code.exe">code.exe（专注写代码）</option>
+            <option value="wechat.exe">wechat.exe（微信休闲）</option>
+            <option value="chrome.exe">chrome.exe（日常浏览）</option>
+            <option value="explorer.exe">explorer.exe（桌面停顿）</option>
+          </select>
+        </label>
+        <label>碎片触发：
+          <select id="simTrig">
+            <option value="back">回来（离开/解锁后）</option>
+            <option value="idle">发呆（键鼠静止）</option>
+            <option value="switch">任务切换（专注后）</option>
+          </select>
+        </label>
+      </div>
+      <div class="ctrl-row">
+        <label style="flex:1">打扰敏感度（越右越克制）：<b id="sensTxt">0.45</b>（阈值 <b id="thTxt">38%</b>）
+          <input type="range" id="simSens" min="0" max="1" step="0.05" value="0.45" style="width:100%;margin-top:4px">
+        </label>
+      </div>
+      <div class="ctrl-row">
+        <button class="btn primary" id="fbYes">✓ 顺手答了 (+1.0 正例)</button>
+        <button class="btn" id="fbNo">✕ 点了关闭 (+1.0 负例)</button>
+        <button class="btn" id="fbAuto">⚡ 模拟 15 轮学习</button>
+        <button class="btn" id="fbReset">重置模型</button>
+      </div>
+      <div style="font-size:13px;margin-top:6px">当前情境均值接受概率：<b id="probVal" style="font-size:18px;color:var(--acc)">50%</b>　<span id="decBadge"></span></div>
+      <div class="prob-bar">
+        <div class="prob-fill" id="probFill" style="width:50%"></div>
+        <div class="prob-th" id="probTh" style="left:38.25%" title="弹出阈值 θ"></div>
+      </div>
+      <div class="stat-strip" id="appSummary"></div>
+      <div class="log-box" id="simLog"><div>冷启动先验 Beta(2, 2)：尚未有历史记录，默认接受率 50%（高于阈值 38%，允许温和探索）。</div></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>🏗 工程亮点与开源交付一览</h2>
+    <p class="sub-lead">所有代码、17 项自动化测试、GitHub Actions CI/CD 流水线与 Windows 便携/安装版均已在 GitHub 完整开源。</p>
+    <div class="fgrid">
+      <div class="fcard"><b>⚡ 休眠/睡眠全链路计时冻结</b><p>监听 powerMonitor suspend/resume，休眠期间暂停全部后台轮询与弹窗安全计时，唤醒自动顺延暂停倒计时与冷却窗口，绝不误报“专注数小时”。</p></div>
+      <div class="fcard"><b>🤖 AI 多模态 + WinRT 离线 OCR</b><p>拖入图片、PDF、DOCX 或 Ctrl+V 截图即可自动提炼 10 秒闪卡；兼容本机免费 Ollama 与 DeepSeek/Qwen/Gemini，断网自动回退本地 WinRT 中文 OCR。</p></div>
+      <div class="fcard"><b>🎨 液态粒子玻璃 & 透明顶栏</b><p>极光流体球与 44 颗光晕粒子构成实时柔和光场，配合透明 titleBarOverlay 无缝顶栏；隐藏到托盘立即停帧，0% 后台 CPU 占用。</p></div>
+      <div class="fcard"><b>📁 树形子母目录与状态筛选</b><p>内置 4,544 词 CET-4 考频分级词库与高数/线代/C语言知识卡，支持拖拽归类子母目录、按到期/薄弱/未学/已掌握一键筛选及单卡即时自测。</p></div>
+      <div class="fcard"><b>🔒 严格本地优先隐私保护</b><p>所有学习记录以 .tmp → .bak 原子写盘存放在本机；Win32 监测脚本仅读进程名与全屏状态，绝不读取窗口标题、不截屏、不上传云端。</p></div>
+      <div class="fcard"><b>🚀 GitHub CI/CD 自动构建</b><p>每次提交自动在 Windows 与 Ubuntu 双平台跑完 17 项单测与静态检查；推送 v* 标签自动在云端构建便携版（118.4 MB）与安装版（135.8 MB）发布至 Releases。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    缝隙学习（GapLearn）v1.8.0 · MIT Open Source ·
+    <a href="https://github.com/SwerlingHaze/gap-learn" target="_blank" rel="noopener">https://github.com/SwerlingHaze/gap-learn</a>
+  </footer>
+</div>
+
+<script>
+'use strict';
+// ---------- 1. Liquid Particle Glass Canvas (同源引擎) ----------
+(function(){
+  const cv = document.getElementById('liquidBg');
+  const ctx = cv.getContext('2d', { alpha: true });
+  let w = 0, h = 0, dpr = 1;
+  const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
+  const LIGHT = [[99,102,241,0.22],[14,165,233,0.20],[168,85,247,0.16],[56,189,248,0.18]];
+  const DARK = [[99,102,241,0.28],[14,165,233,0.24],[139,92,246,0.22],[16,185,129,0.14]];
+  const blobs = Array.from({length:4},(_,i)=>({i,phase:i*1.5,speed:0.00024+i*0.00005,cx:0.22+(i*0.22)%0.7,cy:0.2+(i*0.29)%0.65,r:240+i*45}));
+  const pts = Array.from({length:36},(_,i)=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.24-.04,r:1.6+Math.random()*2.5,a:.3+Math.random()*.4,hue:[232,198,265,174][i%4]}));
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,2); w=innerWidth; h=innerHeight;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    pts.forEach(p=>{if(p.x<=1&&p.y<=1){p.x*=w;p.y*=h;}});
+  }
+  resize(); addEventListener('resize', resize, {passive:true});
+  addEventListener('pointermove', e=>{mouse.tx=e.clientX;mouse.ty=e.clientY;mouse.active=true;},{passive:true});
+  addEventListener('pointerleave', ()=>{mouse.active=false;},{passive:true});
+  function draw(t){
+    if(document.hidden){requestAnimationFrame(draw);return;}
+    ctx.clearRect(0,0,w,h);
+    const dark = document.documentElement.dataset.theme==='dark';
+    const pal = dark ? DARK : LIGHT;
+    if(mouse.active){if(mouse.x<-1000){mouse.x=mouse.tx;mouse.y=mouse.ty;} mouse.x+=(mouse.tx-mouse.x)*.08; mouse.y+=(mouse.ty-mouse.y)*.08;}
+    ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+    for(const b of blobs){
+      let x=(b.cx+Math.sin(t*b.speed+b.phase)*.22)*w, y=(b.cy+Math.cos(t*b.speed*.8+b.phase)*.2)*h;
+      const [r,g,bl,a]=pal[b.i];
+      const gr=ctx.createRadialGradient(x,y,0,x,y,b.r);
+      gr.addColorStop(0,`rgba(${r},${g},${bl},${a})`); gr.addColorStop(1,`rgba(${r},${g},${bl},0)`);
+      ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(x,y,b.r,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i]; p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-10)p.x=w+10; if(p.x>w+10)p.x=-10; if(p.y<-10)p.y=h+10; if(p.y>h+10)p.y=-10;
+      if(mouse.active){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy; if(d2<130*130&&d2>1){const d=Math.sqrt(d2),f=(1-d/130)*.4; p.x+=(dx/d)*f*2; p.y+=(dy/d)*f*2;}}
+      ctx.fillStyle=`hsla(${p.hue},85%,${dark?72:56}%,${p.a*.6})`;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d2=dx*dx+dy*dy;
+        if(d2<110*110){ctx.strokeStyle=dark?`rgba(148,163,255,${(1-Math.sqrt(d2)/110)*.14})`:`rgba(99,102,241,${(1-Math.sqrt(d2)/110)*.1})`; ctx.lineWidth=.8; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();}
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+document.getElementById('toggleTheme').onclick = () => {
+  const d = document.documentElement;
+  d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark';
+};
+
+// ---------- 2. Interactive FSRS Lab (exact src/srs.js math) ----------
+const CARDS = [
+  { deck: '英语四级 · 核心词', word: 'ubiquitous', front: 'ubiquitous  US /juːˈbɪkwɪtəs/', back: 'adj. 无处不在的；普遍存在的\n【搭配】ubiquitous computing 普适计算\n【例句】Smartphones have become ubiquitous in modern daily life.\n【助记】ubi(处处) + quit + ous → 到处都有的' },
+  { deck: '高数A（上）· 习题模型', word: '', front: '【解题思路】求极限 lim(x→0) (tan x - sin x) / x³\n（先思考解题模型，再翻面验证）', back: '【解题模型】等价无穷小相减 → 提公因式或泰勒展开至三阶\n【核心步骤】tan x - sin x = sin x · (1 - cos x) / cos x\n当 x→0：sin x ~ x，1 - cos x ~ x²/2，cos x → 1\n故原式 = (x · x²/2) / x³ = 1/2\n【避坑】加减运算中切勿直接用 x - x = 0 替换！' },
+  { deck: '线性代数 · 核心概念', word: '', front: '实对称矩阵（Symmetric Matrix）的两个关键正交性质？', back: '1) 实对称矩阵的特征值必为实数；\n2) 属于不同特征值的特征向量必相互正交；\n3) 必存在正交矩阵 Q 使 QᵀAQ = Λ（正交对角化）。' },
+  { deck: 'C语言 · 指针易错点', word: '', front: 'sizeof("hello") 与 strlen("hello") 的返回值分别是多少？', back: 'sizeof("hello") = 6（编译期字节数，包含末尾 \'\\0\'）\nstrlen("hello") = 5（运行期遍历到 \'\\0\' 前的字符数）\n【关键提示】数组传参退化为指针后，函数内 sizeof(arr) 为指针大小（64位下为 8）。' }
+];
+const INIT_S=[0,0.3,1.2,3.5,9], INIT_D=[0,7.2,6.2,5.0,3.5];
+const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+function fsrsReview(st, r){
+  const s = {...st};
+  if(s.state==='new'){
+    s.S=INIT_S[r]; s.D=INIT_D[r]; s.state='review'; s.reps=1;
+    s.nextDays = r===1 ? 10/1440 : r===2 ? 25/1440 : s.S;
+    return s;
+  }
+  const R = 0.9; // 模拟在目标保持率 90% 时刻复习
+  if(r===1){
+    const sf = 1.9*Math.pow(s.D,-0.11)*(Math.pow(s.S+1,0.3)-1)*Math.exp(1.9*(1-R));
+    s.S = clamp(Math.min(sf,s.S),0.1,36500);
+    s.nextDays = 10/1440;
+  } else {
+    const hp=r===2?0.35:1, eb=r===4?2.2:1;
+    const g=Math.exp(1.45)*(11-s.D)*Math.pow(s.S,-0.12)*(Math.exp(1.05*(1-R))-1);
+    s.S = clamp(s.S*(1+g*hp*eb),0.1,36500);
+    s.nextDays = s.S;
+  }
+  s.D = clamp(0.92*(s.D-0.75*(r-3))+0.08*5, 1, 10);
+  s.reps += 1;
+  return s;
+}
+function fmtDays(d){
+  const m = d*1440;
+  if(m<60) return Math.max(1,Math.round(m))+'分钟';
+  if(d<1) return Math.round(d*24)+'小时';
+  if(d<30) return d.toFixed(d<5?1:0)+'天';
+  return (d/30).toFixed(1)+'个月';
+}
+let curIdx=0, srsState={state:'new',S:0,D:5,reps:0,nextDays:0}, srsHist=[], undoSnap=null;
+function renderCard(){
+  const c = CARDS[curIdx];
+  document.getElementById('cDeck').textContent = c.deck;
+  document.getElementById('cFront').textContent = c.front;
+  document.getElementById('cBack').textContent = c.back;
+  document.getElementById('cBack').style.display = 'none';
+  document.getElementById('btnReveal').style.display = 'inline-flex';
+  document.getElementById('rateRow').style.display = 'none';
+  document.getElementById('btnSpeak').style.display = c.word ? 'inline-flex' : 'none';
+  for(const r of [1,2,3,4]) document.getElementById('p'+r).textContent = fmtDays(fsrsReview(srsState, r).nextDays);
+  document.getElementById('stS').textContent = srsState.state==='new' ? '新卡' : srsState.S.toFixed(1)+' 天';
+  document.getElementById('stD').textContent = srsState.D.toFixed(1)+' / 10';
+  document.getElementById('stReps').textContent = srsState.reps;
+  document.getElementById('stNext').textContent = srsState.state==='new' ? '待首次评分' : fmtDays(srsState.nextDays)+'后';
+  document.getElementById('btnUndo').disabled = !undoSnap;
+  drawFsrsSvg();
+}
+function drawFsrsSvg(){
+  const svg = document.getElementById('fsrsSvg');
+  const W=480, H=210, pad={l:38,r:16,t:18,b:26};
+  const pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;
+  const curves = srsHist.length ? srsHist : [{S:3.5,label:'示例初始曲线 S=3.5天'}];
+  const maxDay = Math.max(20, Math.min(180, curves[curves.length-1].S * 2.2));
+  const sx = d => pad.l + (d/maxDay)*pw;
+  const sy = r => pad.t + (1 - r)*ph;
+  let out = `<line x1="${pad.l}" y1="${sy(0.9)}" x2="${W-pad.r}" y2="${sy(0.9)}" stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1.2"/>`;
+  out += `<text x="${W-pad.r-2}" y="${sy(0.9)-4}" fill="#ef4444" font-size="10" text-anchor="end">目标保持率 R=90%</text>`;
+  for(const rv of [0.25,0.5,0.75,1.0]){
+    out += `<line x1="${pad.l}" y1="${sy(rv)}" x2="${W-pad.r}" y2="${sy(rv)}" stroke="currentColor" opacity="0.1"/>`;
+    out += `<text x="${pad.l-5}" y="${sy(rv)+3}" fill="currentColor" opacity="0.55" font-size="9.5" text-anchor="end">${Math.round(rv*100)}%</text>`;
+  }
+  const cols=['#94a3b8','#6366f1','#0ea5e9','#10b981','#8b5cf6'];
+  curves.slice(-4).forEach((cv, idx, arr)=>{
+    let pts='';
+    for(let i=0;i<=60;i++){
+      const d=(i/60)*maxDay, r=Math.pow(1+d/(9*cv.S),-1);
+      pts += `${sx(d).toFixed(1)},${sy(r).toFixed(1)} `;
+    }
+    const isLast = idx === arr.length-1;
+    out += `<polyline fill="none" stroke="${isLast?'#6366f1':cols[idx%cols.length]}" stroke-width="${isLast?2.6:1.4}" opacity="${isLast?1:0.45}" points="${pts}"/>`;
+  });
+  out += `<text x="${pad.l+pw/2}" y="${H-6}" fill="currentColor" opacity="0.6" font-size="10" text-anchor="middle">复习后经过天数（0 ~ ${Math.round(maxDay)} 天）</text>`;
+  svg.innerHTML = out;
+}
+const dtabs = document.getElementById('deckTabs');
+CARDS.forEach((c,i)=>{
+  const b = document.createElement('button');
+  b.className = 'dtab'+(i===0?' on':'');
+  b.textContent = c.deck.split('·')[0].trim();
+  b.onclick = ()=>{ curIdx=i; srsState={state:'new',S:0,D:5,reps:0,nextDays:0}; srsHist=[]; undoSnap=null; [...dtabs.children].forEach((x,j)=>x.classList.toggle('on',j===i)); renderCard(); };
+  dtabs.appendChild(b);
+});
+document.getElementById('btnReveal').onclick = ()=>{
+  document.getElementById('cBack').style.display='block';
+  document.getElementById('btnReveal').style.display='none';
+  document.getElementById('rateRow').style.display='grid';
+};
+document.querySelectorAll('.rate').forEach(b=>b.onclick=()=>{
+  undoSnap = { state: {...srsState}, hist: [...srsHist] };
+  srsState = fsrsReview(srsState, Number(b.dataset.r));
+  srsHist.push({S: srsState.S});
+  renderCard();
+});
+document.getElementById('btnUndo').onclick = ()=>{
+  if(!undoSnap) return;
+  srsState = undoSnap.state; srsHist = undoSnap.hist; undoSnap = null; renderCard();
+};
+document.getElementById('btnSpeak').onclick = ()=>{
+  const w = CARDS[curIdx].word;
+  if(w && window.speechSynthesis){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(w); u.lang='en-US'; u.rate=0.95; speechSynthesis.speak(u); }
+};
+document.addEventListener('keydown', e=>{ if((e.key==='z'||e.key==='Z')&&undoSnap) document.getElementById('btnUndo').click(); });
+renderCard();
+
+// ---------- 3. Interactive Bayesian Beta-Thompson Lab ----------
+const bEvents = [];
+const logit=p=>Math.log(p/(1-p)), sig=x=>1/(1+Math.exp(-x)), cp=p=>Math.min(0.995,Math.max(0.005,p));
+function predictBayes(proc, trig){
+  let gPos=0,gNeg=0, pPos=0,pNeg=0, tPos=0,tNeg=0;
+  for(const e of bEvents){
+    gPos+=e.pos; gNeg+=e.neg;
+    if(e.proc===proc){pPos+=e.pos; pNeg+=e.neg;}
+    if(e.trig===trig){tPos+=e.pos; tNeg+=e.neg;}
+  }
+  const pg = (2+gPos)/(4+gPos+gNeg);
+  const pp = cp((3*pg+pPos)/(3+pPos+pNeg));
+  const pt = cp((3*pg+tPos)/(3+tPos+tNeg));
+  const L = logit(cp(pg)) + 0.8*(logit(pp)-logit(cp(pg))) + 0.8*(logit(pt)-logit(cp(pg)));
+  return sig(L);
+}
+function renderBayes(msg){
+  const proc=document.getElementById('simProc').value, trig=document.getElementById('simTrig').value;
+  const sens=Number(document.getElementById('simSens').value);
+  const th = 0.18 + 0.45*sens;
+  const p = predictBayes(proc, trig);
+  document.getElementById('sensTxt').textContent = sens.toFixed(2);
+  document.getElementById('thTxt').textContent = Math.round(th*100)+'%';
+  document.getElementById('probVal').textContent = Math.round(p*100)+'%';
+  document.getElementById('probFill').style.width = (p*100)+'%';
+  document.getElementById('probTh').style.left = (th*100)+'%';
+  document.getElementById('decBadge').innerHTML = p>=th
+    ? '<span style="color:var(--ok);font-weight:600">✓ 倾向弹出复习卡片</span>'
+    : '<span style="color:var(--bad);font-weight:600">✕ 自动克制跳过，不打扰</span>';
+  const sum = ['wechat.exe','chrome.exe','code.exe'].map(ap=>`${ap}: <b>${Math.round(predictBayes(ap,trig)*100)}%</b>`).join(' &nbsp;|&nbsp; ');
+  document.getElementById('appSummary').innerHTML = `<span>累计样本：<b>${bEvents.length}</b></span><span>${sum}</span>`;
+  if(msg){
+    const box = document.getElementById('simLog');
+    const div = document.createElement('div'); div.textContent = msg;
+    box.prepend(div);
+  }
+}
+document.getElementById('fbYes').onclick = ()=>{ const proc=simProc.value, trig=simTrig.value; bEvents.push({proc,trig,pos:1,neg:0}); renderBayes(`✓ 在 ${proc}（${trig}）下答了卡片 → 接受度提升`); };
+document.getElementById('fbNo').onclick = ()=>{ const proc=simProc.value, trig=simTrig.value; bEvents.push({proc,trig,pos:0,neg:1}); renderBayes(`✕ 在 ${proc}（${trig}）下关掉弹窗 → 降低该情境打扰`); };
+document.getElementById('fbAuto').onclick = ()=>{
+  for(let i=0;i<15;i++){
+    const ap=['code.exe','wechat.exe','chrome.exe'][i%3];
+    const tp = ap==='wechat.exe'?0.88:ap==='chrome.exe'?0.58:0.1;
+    const yes = Math.random()<tp;
+    bEvents.push({proc:ap,trig:'idle',pos:yes?1:0,neg:yes?0:1});
+  }
+  renderBayes('⚡ 已模拟 15 轮真实日常使用（code.exe 偏拒答、wechat.exe 偏乐意）');
+};
+document.getElementById('fbReset').onclick = ()=>{ bEvents.length=0; document.getElementById('simLog').innerHTML='<div>模型已重置回 Beta(2, 2) 冷启动状态。</div>'; renderBayes(); };
+simProc.onchange = ()=>renderBayes(); simTrig.onchange = ()=>renderBayes(); simSens.oninput = ()=>renderBayes();
+renderBayes();
+</script>
+</body>
+</html>
